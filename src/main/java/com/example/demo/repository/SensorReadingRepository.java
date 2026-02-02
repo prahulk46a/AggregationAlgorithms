@@ -14,7 +14,8 @@ public interface SensorReadingRepository
 
     @Query("""
         SELECT s FROM SensorData s
-        WHERE s.timestamp BETWEEN :start AND :end
+        WHERE s.timestamp >= :start
+          AND s.timestamp < :end
         ORDER BY s.timestamp ASC
     """)
     List<SensorData> findByTimeRange(

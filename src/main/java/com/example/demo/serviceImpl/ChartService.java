@@ -37,7 +37,7 @@ public class ChartService {
             }
             case "1d" -> {
                 start = now - 86400000;
-                req.setTolerance(5.0);
+                req.setTolerance(0.5);
                 strategy = "SWINGING_DOOR";
             }
             case "1w" -> {
@@ -64,6 +64,7 @@ public class ChartService {
             default -> throw new IllegalArgumentException("Invalid range");
         };
         System.out.println("Raw data points: " + repo.findByTimeRange(start, now).size());
+        System.out.println("Raw data start Time " + start + " now " + now);
         return repo.findByTimeRange(start, now);
         
     }
